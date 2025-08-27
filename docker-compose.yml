@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  rasa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rasa
+    container_name: rasa
+    working_dir: /app
+    # Train once (won't fail the container if there's nothing to train), then run the server
+    command: >
+      sh -lc "rasa train --fixed-model-name current || true &&
+              rasa run --enable-api --cors '*' --port 5005 --debug"
+    ports:
+      - "5005:5005"
+    volumes:
+      # mount your project (config.yml, domain.yml, data/, etc.)
+      - ./app:/app
+      # keep models between rebuilds
+      - ./rasa_models:/app/models
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TZ=Asia/Tehran
+    user: "${UID:-1000}:${GID:-1000}"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:5005/status')\""]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+
+

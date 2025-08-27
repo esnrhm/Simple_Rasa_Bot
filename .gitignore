@@ -1,0 +1,35 @@
+# Rasa model files
+models/
+*.tar.gz
+
+# Python files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.env
+.venv
+venv/
+env/
+
+# Docker
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Rasa specific
+rasa_models/
+graph.html
+.rasa

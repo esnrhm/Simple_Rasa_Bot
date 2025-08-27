@@ -1,0 +1,22 @@
+version: "3.1"
+
+stories:
+
+- story: گفتگوی خوشحال
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_great
+  - action: utter_happy
+
+- story: گفتگوی ناراحت
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_unhappy
+  - action: utter_cheer_up
+
+- story: خداحافظ
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
